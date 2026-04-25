@@ -4,6 +4,7 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
+import com.bumptech.glide.load.engine.DiskCacheStrategy
 import com.plush.sharkvideo.databinding.ItemVideoBinding
 import java.util.concurrent.TimeUnit
 
@@ -22,10 +23,13 @@ class VideoAdapter(
     override fun onBindViewHolder(holder: VideoViewHolder, position: Int) {
         val video = videos[position]
         holder.binding.tvVideoName.text = video.name
-        holder.binding.tvDuration.text = formatDuration(video.duration.toLong())
+        holder.binding.tvDuration.text = formatDuration(video.duration)
 
         Glide.with(holder.itemView.context)
             .load(video.uri)
+            .placeholder(android.R.drawable.ic_menu_gallery)
+            .error(android.R.drawable.ic_menu_report_image)
+            .diskCacheStrategy(DiskCacheStrategy.ALL)
             .into(holder.binding.ivThumbnail)
 
         holder.itemView.setOnClickListener {

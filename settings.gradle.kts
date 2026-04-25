@@ -21,3 +21,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "SharkVideo"
 include(":app")
+include(":extractor")
